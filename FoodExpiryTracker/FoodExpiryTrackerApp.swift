@@ -12,7 +12,7 @@ import SwiftData
 struct FoodExpiryTrackerApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
-            Item.self,
+            ProductItem.self,
         ])
         let modelConfiguration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
 
@@ -26,6 +26,9 @@ struct FoodExpiryTrackerApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task {
+                    await NotificationScheduler.shared.requestPermissionIfNeeded()
+                }
         }
         .modelContainer(sharedModelContainer)
     }
